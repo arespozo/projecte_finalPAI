@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Part 1 · Formulari i validacions</title>
+  <link rel="stylesheet" href="part_css.css">
+</head>
+<body>
+  <main class="contenidor-formulari">
+    <h1>Registre d'usuari</h1>
+    <p class="descripcio">Completa els camps en ordre. Cal validar cada pas per avançar al següent.</p>
+
+    <form id="formulari-registre" novalidate>
+      <div class="camp">
+        <label for="nom-cognoms">Nom i cognoms</label>
+        <input type="text" id="nom-cognoms" name="nomCognoms" autocomplete="name" required>
+        <span class="missatge-error" id="error-nom" aria-live="polite"></span>
+      </div>
+
+      <div class="camp">
+        <label for="rang-edat">Rang d'edats</label>
+        <select id="rang-edat" name="rangEdat" disabled required>
+          <option value="">Selecciona una opció</option>
+          <option value="0-17">0-17</option>
+          <option value="18-25">18-25</option>
+          <option value="26-40">26-40</option>
+          <option value="41-55">41-55</option>
+          <option value="56-65">56-65</option>
+          <option value="més de 65">més de 65</option>
+        </select>
+        <span class="missatge-error" id="error-edat" aria-live="polite"></span>
+      </div>
+
+      <div class="camp">
+        <label for="codi-postal">Codi postal</label>
+        <input type="text" id="codi-postal" name="codiPostal" inputmode="numeric" maxlength="5" disabled required>
+        <span class="missatge-error" id="error-cp" aria-live="polite"></span>
+      </div>
+
+      <div class="camp">
+        <label for="correu">Correu electrònic</label>
+        <input type="email" id="correu" name="correu" autocomplete="email" disabled required>
+        <span class="missatge-error" id="error-correu" aria-live="polite"></span>
+      </div>
+
+      <div class="camp">
+        <label for="contrasenya">Contrasenya</label>
+        <div class="grup-contrasenya">
+          <input type="password" id="contrasenya" name="contrasenya" autocomplete="new-password" disabled required>
+          <button type="button" class="btn-visibilitat" data-objectiu="contrasenya" disabled>Mostrar</button>
+        </div>
+        <small class="ajuda">Mínim 8 caràcters: 1 majúscula, 1 minúscula, 2 dígits i 1 signe especial (!, @, #, $, %, &amp; o ?).</small>
+        <span class="missatge-error" id="error-contrasenya" aria-live="polite"></span>
+      </div>
+
+      <div class="camp">
+        <label for="confirmacio">Confirmació de la contrasenya</label>
+        <div class="grup-contrasenya">
+          <input type="password" id="confirmacio" name="confirmacio" autocomplete="new-password" disabled required>
+          <button type="button" class="btn-visibilitat" data-objectiu="confirmacio" disabled>Mostrar</button>
+        </div>
+        <span class="missatge-error" id="error-confirmacio" aria-live="polite"></span>
+      </div>
+
+      <div class="camp camp-checkbox">
+        <label for="privacitat" class="etiqueta-checkbox">
+          <input type="checkbox" id="privacitat" name="privacitat" disabled required>
+          <span>Accepto la política de privacitat.</span>
+        </label>
+        <span class="missatge-error" id="error-privacitat" aria-live="polite"></span>
+      </div>
+
+      <div class="accions">
+        <button type="submit" id="btn-enviar" disabled>Enviar</button>
+        <button type="reset" id="btn-esborrar">Esborrar</button>
+      </div>
+    </form>
+
+    <section id="resum-enviament" class="resum ocult" aria-live="polite"></section>
+  </main>
+
+  <script src="part_javascript.js"></script>
+</body>
+</html>

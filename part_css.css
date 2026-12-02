@@ -1,0 +1,106 @@
+/* 1. Base i tipografia general */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  color: #1f2937;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+/* 2. Targeta principal centrada */
+.contenidor-formulari {
+  max-width: 630px;
+  margin: 0 auto;
+  background: #e268ad;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. Espaiat i disposicio dels camps */
+.camp {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.15rem;
+}
+
+.camp label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.camp input,
+.camp select {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* 4. Estat desactivat i camp amb error */
+input:disabled,
+select:disabled,
+button:disabled {
+  background-color: #b09fac;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.camp-error input,
+.camp-error select {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.missatge-error {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin-top: 0.4rem;
+  min-height: 1.1em;
+}
+
+/* 5. Grup de contrasenya, botons i caixa de resum */
+.grup-contrasenya {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.grup-contrasenya input {
+  flex: 1;
+}
+
+.accions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#btn-enviar {
+  background-color: #edeef0;
+  color: #786272;
+}
+
+#btn-esborrar {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.resum {
+  margin-top: 1.75rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background-color: #ecfdf5;
+  border: 1px solid #10b981;
+}
+
+.ocult {
+  display: none;
+}
