@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal sobre seguretat viària urbana, prevenció d'accidents i mobilitat segura a Barcelona." />
+  <title>Seguretat Viària Urbana · Prevenció i Mobilitat</title>
+  <link rel="stylesheet" href="csspart4.css" />
+  <script src="javascript.js" defer></script>
+</head>
+<body>
+  <header class="capcalera-web">
+    <div class="marc-web barra-superior">
+      <a href="#inici" class="marca-web">
+        <span class="insignia-marca">SV</span>
+        <span>Seguretat Viària BCN</span>
+      </a>
+
+      <button
+        type="button"
+        id="btn-menu-mobil"
+        class="btn-menu-mobil"
+        aria-expanded="false"
+        aria-controls="navegacio-principal"
+      >
+        Menú
+      </button>
+
+      <nav id="navegacio-principal" class="navegacio-principal" aria-label="Navegació principal">
+        <ul class="llista-nav">
+          <li><a href="#inici" class="enllac-nav actiu">Inici</a></li>
+          <li><a href="#prevencio" class="enllac-nav">Prevenció i Riscos</a></li>
+          <li><a href="#recursos" class="enllac-nav">Recursos i FAQ</a></li>
+          <li><a href="#contacte" class="enllac-nav">Participació</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Secció 1: Inici -->
+    <section id="inici" class="seccio-hero">
+      <div class="marc-web contingut-hero">
+        <p class="etiqueta-seccio">Seguretat viària i ciutat sostenible</p>
+        <h1>Prevenció d'accidents i convivència segura a l'espai públic</h1>
+        <p class="text-hero">
+          Portal informatiu dedicat a la seguretat viària urbana: anàlisi de factors
+          de risc en la conducció, protecció dels col·lectius vulnerables i mesures
+          preventives per reduir la sinistralitat als carrers.
+        </p>
+        <div class="accions-hero">
+          <a href="#prevencio" class="boto boto-principal">Veure eixos de prevenció</a>
+          <a href="#recursos" class="boto boto-secundari">Consultar guies i filtres</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secció 2: Prevenció i factors de risc -->
+    <section id="prevencio" class="seccio-bloc">
+      <div class="marc-web">
+        <div class="capcalera-seccio">
+          <p class="etiqueta-seccio">01 · Prevenció</p>
+          <h2>Factors clau en la seguretat viària</h2>
+          <p>
+            La reducció de sinistres depèn de l'atenció al volant, el respecte a la
+            normativa i el disseny d'entorns urbans pacificats.
+          </p>
+        </div>
+
+        <div class="graella-targetes">
+          <article class="targeta">
+            <h3>Atenció i distracció</h3>
+            <p>
+              La manca d'atenció a la conducció és un dels factors més presents en
+              els incidents urbans; evitar distraccions redueix el temps de reacció.
+            </p>
+          </article>
+
+          <article class="targeta">
+            <h3>Respecte a senyals i distàncies</h3>
+            <p>
+              Mantenir la distància de seguretat, senyalitzar els girs i respectar
+              semàfors i passos de vianants és essencial per evitar col·lisions.
+            </p>
+          </article>
+
+          <article class="targeta">
+            <h3>Protecció de vianants i bicicletes</h3>
+            <p>
+              Els entorns escolars, els itineraris a peu i els carrils bici requereixen
+              velocitats contingudes i bona visibilitat en cruïlles i girs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secció 3: Recursos filtrables i FAQ -->
+    <section id="recursos" class="seccio-bloc seccio-alterna">
+      <div class="marc-web">
+        <div class="capcalera-seccio">
+          <p class="etiqueta-seccio">02 · Recursos</p>
+          <h2>Material divulgatiu i preguntes freqüents</h2>
+          <p>
+            Filtra les fitxes segons l'àmbit de seguretat viària o obre les preguntes
+            freqüents per consultar detalls del portal.
+          </p>
+        </div>
+
+        <div class="barra-filtres" role="group" aria-label="Filtrar recursos de seguretat viària">
+          <button type="button" class="btn-filtre actiu" data-categoria="tots">Tots</button>
+          <button type="button" class="btn-filtre" data-categoria="conduccio">Conducció segura</button>
+          <button type="button" class="btn-filtre" data-categoria="vianants">Vianants i bicis</button>
+          <button type="button" class="btn-filtre" data-categoria="dades">Dades i prevenció</button>
+        </div>
+
+        <div id="llista-recursos" class="graella-recursos">
+          <article class="fitxa-recurs" data-categoria="conduccio">
+            <span class="etiqueta-fitxa">Conducció segura</span>
+            <h3>Distància de seguretat i girs en via urbana</h3>
+            <p>Pautes pràctiques per anticipar frenades i maniobres en carrers densos.</p>
+          </article>
+
+          <article class="fitxa-recurs" data-categoria="vianants">
+            <span class="etiqueta-fitxa">Vianants i bicis</span>
+            <h3>Seguretat en passos de vianants i entorns escolars</h3>
+            <p>Bones pràctiques per garantir el pas segur en zones de màxima afluència.</p>
+          </article>
+
+          <article class="fitxa-recurs" data-categoria="dades">
+            <span class="etiqueta-fitxa">Dades i prevenció</span>
+            <h3>Anàlisi de causes i franges horàries</h3>
+            <p>Lectura d'indicadors de sinistralitat per identificar trams i moments crítics.</p>
+          </article>
+
+          <article class="fitxa-recurs" data-categoria="vianants">
+            <span class="etiqueta-fitxa">Vianants i bicis</span>
+            <h3>Convivència entre vianants, VMP i bicicletes</h3>
+            <p>Criteris bàsics de circulació i prioritat per compartir l'espai urbà.</p>
+          </article>
+        </div>
+
+        <div class="bloc-faq">
+          <h3>Preguntes freqüents (FAQ)</h3>
+
+          <div class="item-faq">
+            <button type="button" class="pregunta-faq" aria-expanded="false">
+              Quina relació té aquesta web amb la versió de WordPress.com?
+            </button>
+            <div class="resposta-faq" hidden>
+              <p>
+                Comparteix la mateixa temàtica de seguretat viària i els eixos principals
+                de contingut per poder comparar el treball amb CMS i el desenvolupament manual.
+              </p>
+            </div>
+          </div>
+
+          <div class="item-faq">
+            <button type="button" class="pregunta-faq" aria-expanded="false">
+              Funciona la web en local sense servidor extern?
+            </button>
+            <div class="resposta-faq" hidden>
+              <p>
+                Sí, utilitza HTML, CSS i JavaScript purs sense dependències externes ni
+                base de dades, cosa que permet provar-la directament en local.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secció 4: Participació i contacte -->
+    <section id="contacte" class="seccio-bloc">
+      <div class="marc-web">
+        <div class="capcalera-seccio">
+          <p class="etiqueta-seccio">03 · Participació</p>
+          <h2>Suggeriments de seguretat viària</h2>
+          <p>Envia una observació o consulta per provar la validació interactiva del formulari.</p>
+        </div>
+
+        <form id="form-contacte" class="formulari-contacte" novalidate>
+          <div class="camp-form">
+            <label for="nom-contacte">Nom</label>
+            <input type="text" id="nom-contacte" name="nom" placeholder="Escriu el teu nom" required />
+          </div>
+
+          <div class="camp-form">
+            <label for="correu-contacte">Correu electrònic</label>
+            <input type="email" id="correu-contacte" name="correu" placeholder="nom@exemple.cat" required />
+          </div>
+
+          <div class="camp-form">
+            <label for="missatge-contacte">Observació o consulta</label>
+            <textarea id="missatge-contacte" name="missatge" rows="4" placeholder="Descriu el punt o la consulta..." required></textarea>
+          </div>
+
+          <button type="submit" class="boto boto-principal">Enviar proposta</button>
+          <p id="estat-formulari" class="estat-formulari" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu-web">
+    <div class="marc-web contingut-peu">
+      <p>Seguretat Viària BCN · Projecte PAI (HTML, CSS i JavaScript)</p>
+      <a href="#inici">Tornar a dalt</a>
+    </div>
+  </footer>
+</body>
+</html>
