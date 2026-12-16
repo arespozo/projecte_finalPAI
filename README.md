@@ -14,7 +14,7 @@ Projecte final de **Programació d'Aplicacions a Internet (PAI)** · Grau de Ges
 |---|---|
 | Repositori GitHub (parts 1, 2 i 4) | https://github.com/arespozo/projecte_finalPAI |
 | Web WordPress.com (part 3) | https://projectefinalpaiaresbernat.wordpress.com/ |
-| Dades obertes (CSV 2025) | [Open Data BCN · *Accidents segons causa conductor]([url](https://github.com/arespozo/projecte_finalPAI/blob/main/PART%202/2025_accidents_causa_conductor_gu_bcn%20(1).csv))* |
+| Dades obertes (CSV 2025) | https://github.com/arespozo/projecte_finalPAI/blob/main/PART%202/2025_accidents_causa_conductor_gu_bcn%20(1).csv) |
 
 ## Estructura del repositori
 
