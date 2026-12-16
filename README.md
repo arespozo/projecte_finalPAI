@@ -3,8 +3,8 @@
 Projecte final de **Programació d'Aplicacions a Internet (PAI)** · Grau de Gestió de Ciutats Intel·ligents i Sostenibles · UAB.
 
 **Integrants:**
-- Arès Pozo [cognoms] · NIU: [NIU]
-- Bernat Humbert [cognoms] · NIU: [NIU]
+- Arès Pozo Bogónez · NIU: 1789694
+- Bernat Humbert i Solà · NIU: 1800325
 
 **Temàtica:** seguretat viària a la ciutat de Barcelona (prevenció d'accidents, factors de risc i dades obertes de sinistralitat).
 
