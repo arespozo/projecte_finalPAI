@@ -102,19 +102,106 @@ function configurarFormulariContacte() {
 
   if (!form || !estat) return;
 
+  const campNom = document.getElementById("nom-contacte");
+  const campCorreu = document.getElementById("correu-contacte");
+  const campMissatge = document.getElementById("missatge-contacte");
+
+  const mostrarError = (camp, idError, missatge) => {
+    const contenidor = camp.closest(".camp-form");
+    const spanError = document.getElementById(idError);
+    contenidor.classList.toggle("camp-error", Boolean(missatge));
+    spanError.textContent = missatge;
+    camp.setAttribute("aria-invalid", missatge ? "true" : "false");
+    return !missatge;
+  };
+
+  const capitalitzarNom = (text) =>
+    text.trim().split(/\s+/).filter(Boolean).map((paraula) =>
+      paraula.charAt(0).toUpperCase() + paraula.slice(1).toLowerCase()
+    ).join(" ");
+
+  const validarNom = () => {
+    const nom = campNom.value.trim();
+    campNom.value = capitalitzarNom(nom);
+    if (nom.length === 0) {
+      return mostrarError(campNom, "error-nom-contacte", "Escriu el teu nom.");
+    }
+    if (capitalitzarNom(nom).indexOf(" ") === -1) {
+      return mostrarError(campNom, "error-nom-contacte", "Escriu almenys el nom i un cognom.");
+    }
+    return mostrarError(campNom, "error-nom-contacte", "");
+  };
+
+  const validarCorreu = () => {
+    const correu = campCorreu.value.trim();
+    campCorreu.value = correu;
+    const posicioArrova = correu.indexOf("@");
+    const nombreArroves = correu.split("@").length - 1;
+    const domini = posicioArrova !== -1 ? correu.slice(posicioArrova + 1) : "";
+
+    if (!correu) {
+      return mostrarError(campCorreu, "error-correu-contacte", "Escriu el teu correu electrònic.");
+    }
+    if (nombreArroves !== 1 || posicioArrova === 0 || posicioArrova === correu.length - 1) {
+      return mostrarError(campCorreu, "error-correu-contacte", "El correu ha de contenir una sola @.");
+    }
+    if (domini.indexOf(".") === -1 || domini.startsWith(".") || domini.endsWith(".")) {
+      return mostrarError(campCorreu, "error-correu-contacte", "El domini ha d'incloure un punt.");
+    }
+    return mostrarError(campCorreu, "error-correu-contacte", "");
+  };
+
+  const validarMissatge = () => {
+    if (campMissatge.value.trim().length < 10) {
+      return mostrarError(
+        campMissatge,
+        "error-missatge-contacte",
+        "Descriu la consulta amb almenys 10 caràcters."
+      );
+    }
+    return mostrarError(campMissatge, "error-missatge-contacte", "");
+  };
+
+  campNom.addEventListener("blur", validarNom);
+  campCorreu.addEventListener("blur", validarCorreu);
+  campMissatge.addEventListener("blur", validarMissatge);
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const nom = document.getElementById("nom-contacte")?.value.trim() || "";
-    const correu = document.getElementById("correu-contacte")?.value.trim() || "";
-    const missatge = document.getElementById("missatge-contacte")?.value.trim() || "";
+    const nomValid = validarNom();
+    const correuValid = validarCorreu();
+    const missatgeValid = validarMissatge();
 
-    if (!nom || !correu.includes("@") || !missatge) {
-      estat.textContent = "Cal omplir el nom, un correu vàlid i el missatge.";
+    if (!nomValid || !correuValid || !missatgeValid) {
+      estat.textContent = "Revisa els camps marcats abans d'enviar la proposta.";
+      estat.className = "estat-formulari error";
+      const primerCamp = form.querySelector('[aria-invalid="true"]');
+      if (primerCamp) primerCamp.focus();
       return;
     }
 
-    estat.textContent = `Gràcies, ${nom}. La proposta de seguretat viària s'ha registrat en local.`;
+    const nom = campNom.value;
     form.reset();
+    estat.className = "estat-formulari correcte";
+    estat.textContent = `Gràcies, ${nom}. La proposta de seguretat viària s'ha registrat en local.`;
+
+    form.querySelectorAll('[aria-invalid]').forEach((camp) => {
+      camp.removeAttribute("aria-invalid");
+    });
+  });
+
+  form.addEventListener("reset", () => {
+    estat.textContent = "";
+    estat.className = "estat-formulari";
+    form.querySelectorAll(".camp-form").forEach((contenidor) => {
+      contenidor.classList.remove("camp-error");
+    });
+    form.querySelectorAll(".missatge-camp").forEach((error) => {
+      error.textContent = "";
+    });
+    form.querySelectorAll("input, textarea").forEach((camp) => {
+      camp.removeAttribute("aria-invalid");
+    });
   });
 }

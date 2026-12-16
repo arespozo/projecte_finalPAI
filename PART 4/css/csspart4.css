@@ -331,10 +331,59 @@ body {
   font-size: 1rem;
 }
 
+.camp-form input:focus,
+.camp-form textarea:focus,
+.pregunta-faq:focus-visible,
+.btn-filtre:focus-visible,
+.boto:focus-visible,
+.enllac-nav:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.camp-form.camp-error input,
+.camp-form.camp-error textarea {
+  border-color: #b91c1c;
+  background-color: #fff7f7;
+}
+
+.missatge-camp {
+  display: block;
+  min-height: 1.25rem;
+  margin-top: 0.35rem;
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.accions-formulari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.boto-esborrar {
+  background-color: var(--bg-surface);
+  color: var(--primary-dark);
+  border-color: var(--border-color);
+}
+
+.boto-esborrar:hover {
+  background-color: var(--bg-alt);
+}
+
 .estat-formulari {
   margin-top: 0.9rem;
   font-weight: 600;
   color: var(--primary-dark);
+}
+
+.estat-formulari.correcte {
+  color: #166534;
+}
+
+.estat-formulari.error {
+  color: #b91c1c;
 }
 
 /* Peu */
@@ -387,5 +436,37 @@ body {
   .llista-nav {
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .seccio-hero,
+  .seccio-bloc {
+    padding: 3rem 0;
+  }
+
+  .seccio-hero h1 {
+    font-size: 2rem;
+  }
+
+  .capcalera-seccio h2 {
+    font-size: 1.55rem;
+  }
+
+  .graella-targetes,
+  .graella-recursos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .barra-filtres,
+  .accions-hero,
+  .accions-formulari {
+    flex-direction: column;
+  }
+
+  .btn-filtre,
+  .boto {
+    width: 100%;
+    text-align: center;
   }
 }

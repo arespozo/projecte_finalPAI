@@ -166,6 +166,42 @@
               </p>
             </div>
           </div>
+
+          <div class="item-faq">
+            <button type="button" class="pregunta-faq" aria-expanded="false">
+              Quines dades o fonts utilitza el portal?
+            </button>
+            <div class="resposta-faq" hidden>
+              <p>
+                El portal presenta contingut divulgatiu i es relaciona amb les dades obertes
+                d'accidents de Barcelona treballades a la Part 2 del projecte.
+              </p>
+            </div>
+          </div>
+
+          <div class="item-faq">
+            <button type="button" class="pregunta-faq" aria-expanded="false">
+              Es guarden les dades enviades pel formulari?
+            </button>
+            <div class="resposta-faq" hidden>
+              <p>
+                No. El formulari valida i confirma les dades exclusivament al navegador;
+                no envia informació a cap servidor ni utilitza una base de dades.
+              </p>
+            </div>
+          </div>
+
+          <div class="item-faq">
+            <button type="button" class="pregunta-faq" aria-expanded="false">
+              Com funciona el sistema de filtres de recursos?
+            </button>
+            <div class="resposta-faq" hidden>
+              <p>
+                Els botons indiquen una categoria i JavaScript mostra únicament les fitxes
+                que tenen la mateixa categoria. L'opció «Tots» torna a mostrar-ho tot.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -182,20 +218,26 @@
         <form id="form-contacte" class="formulari-contacte" novalidate>
           <div class="camp-form">
             <label for="nom-contacte">Nom</label>
-            <input type="text" id="nom-contacte" name="nom" placeholder="Escriu el teu nom" required />
+            <input type="text" id="nom-contacte" name="nom" placeholder="Escriu el teu nom" aria-describedby="error-nom-contacte" required />
+            <span id="error-nom-contacte" class="missatge-camp" aria-live="polite"></span>
           </div>
 
           <div class="camp-form">
             <label for="correu-contacte">Correu electrònic</label>
-            <input type="email" id="correu-contacte" name="correu" placeholder="nom@exemple.cat" required />
+            <input type="email" id="correu-contacte" name="correu" placeholder="nom@exemple.cat" aria-describedby="error-correu-contacte" required />
+            <span id="error-correu-contacte" class="missatge-camp" aria-live="polite"></span>
           </div>
 
           <div class="camp-form">
             <label for="missatge-contacte">Observació o consulta</label>
-            <textarea id="missatge-contacte" name="missatge" rows="4" placeholder="Descriu el punt o la consulta..." required></textarea>
+            <textarea id="missatge-contacte" name="missatge" rows="4" placeholder="Descriu el punt o la consulta..." aria-describedby="error-missatge-contacte" required></textarea>
+            <span id="error-missatge-contacte" class="missatge-camp" aria-live="polite"></span>
           </div>
 
-          <button type="submit" class="boto boto-principal">Enviar proposta</button>
+          <div class="accions-formulari">
+            <button type="submit" class="boto boto-principal">Enviar proposta</button>
+            <button type="reset" class="boto boto-esborrar">Esborrar</button>
+          </div>
           <p id="estat-formulari" class="estat-formulari" role="status" aria-live="polite"></p>
         </form>
       </div>
