@@ -1,0 +1,4 @@
+Parte 1 hecha
+parte 2 revisar (CSS>estudiants.css i JS>estudiants.js)
+parte 3 wordpress (lo hace ares (memoria local))
+parte 4 web desenvolupada desde 0 (hay que hacerla entera)

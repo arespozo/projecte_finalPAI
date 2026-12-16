@@ -11,7 +11,7 @@ body {
 .contenidor-formulari {
   max-width: 630px;
   margin: 0 auto;
-  background: #e268ad;
+  background: #6d9291;
   padding: 2rem;
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
@@ -35,6 +35,14 @@ body {
   border: 1.5px solid #cbd5e1;
   border-radius: 6px;
   font-size: 1rem;
+}
+
+.camp input:focus,
+.camp select:focus {
+  outline: none;
+  border-color: #e268ad;
+  box-shadow: 0 0 5px rgba(226, 104, 173, 0.5);
+  transition: 0.3s;
 }
 
 /* 4. Estat desactivat i camp amb error */
@@ -84,13 +92,13 @@ button {
 }
 
 #btn-enviar {
-  background-color: #edeef0;
-  color: #786272;
+  background-color: #e2e8f0;
+  color: #2d3e5a;
 }
 
 #btn-esborrar {
   background-color: #e2e8f0;
-  color: #1e293b;
+  color: #2d3e5a;
 }
 
 .resum {
@@ -99,6 +107,20 @@ button {
   border-radius: 8px;
   background-color: #ecfdf5;
   border: 1px solid #10b981;
+}
+
+button:hover:not(:disabled) {
+  transform: scale(1.05);
+  transition: 0.3s;
+  opacity: 0.85;
+}
+
+#btn-enviar:hover:not(:disabled) {
+  background-color: #d6d8dc;
+}
+
+#btn-esborrar:hover:not(:disabled) {
+  background-color: #cbd5e1;
 }
 
 .ocult {
